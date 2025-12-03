@@ -12,6 +12,7 @@ function Error({ statusCode }: {statusCode: number}) {
 
 export async function  getServerSideProps({ res }: GetServerSidePropsContext) {
     const statusCode = res ? res.statusCode : 404;
+    console.log(res.statusCode);
     return { props: {statusCode }}
 }
 
