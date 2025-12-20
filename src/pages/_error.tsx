@@ -1,19 +1,29 @@
 import {GetServerSidePropsContext} from "next";
+import {serverSideTranslations} from "next-i18next/serverSideTranslations";
+import {useTranslation} from "next-i18next";
 
-function Error({ statusCode }: {statusCode: number}) {
+function Error({statusCode}: { statusCode: number }) {
+    const {t} = useTranslation('common');
     return (
         <p>
-            {statusCode
-                ? `An error ${statusCode} occurred on server`
-                : 'An error occurred on client'}
+            {statusCode === 404 && t('404-error')}
+            {statusCode === 500 && t('500-error')}
         </p>
     )
 }
 
-export async function  getServerSideProps({ res }: GetServerSidePropsContext) {
+export async function getServerSideProps({res, resolvedUrl, locale}: GetServerSidePropsContext) {
+    const country = resolvedUrl.split('/')[1];
+    console.log(country);
+    const language = resolvedUrl.split('/')[2];
     const statusCode = res ? res.statusCode : 404;
     console.log(res.statusCode);
-    return { props: {statusCode }}
+    // fetch header and footer based on country and language
+    return {
+        props: {
+            statusCode, ...(await serverSideTranslations(language, ['common']))
+        }
+    }
 }
 
 export default Error
