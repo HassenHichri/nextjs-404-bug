@@ -1,6 +1,6 @@
 import {GetServerSidePropsContext} from "next";
-import {serverSideTranslations} from "next-i18next/serverSideTranslations";
-import {useTranslation} from "next-i18next";
+import {serverSideTranslations} from "next-i18next/pages/serverSideTranslations";
+import {useTranslation} from "next-i18next/pages";
 
 function Error({statusCode}: { statusCode: number }) {
     const {t} = useTranslation('common');
