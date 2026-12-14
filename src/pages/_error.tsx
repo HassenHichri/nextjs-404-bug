@@ -12,12 +12,13 @@ function Error({statusCode}: { statusCode: number }) {
     )
 }
 
-export async function getServerSideProps({res, resolvedUrl, locale}: GetServerSidePropsContext) {
+export async function getServerSideProps({res, resolvedUrl, locale, req}: GetServerSidePropsContext) {
     const country = resolvedUrl.split('/')[1];
     console.log(country);
     const language = resolvedUrl.split('/')[2];
     const statusCode = res ? res.statusCode : 404;
     console.log(res.statusCode);
+    console.log(req.headers['x-next-error-status'])
     // fetch header and footer based on country and language
     return {
         props: {
