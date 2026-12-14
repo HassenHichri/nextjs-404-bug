@@ -17,8 +17,8 @@ export async function getServerSideProps({res, resolvedUrl, locale, req}: GetSer
     console.log(country);
     const language = resolvedUrl.split('/')[2];
     const statusCode = res ? res.statusCode : 404;
-    console.log(res.statusCode);
-    console.log(req.headers['x-next-error-status'])
+    console.log('res.statusCode --> ', res.statusCode);
+    console.log('x-next-error-status --> ', req.headers['x-next-error-status'])
     // fetch header and footer based on country and language
     return {
         props: {
